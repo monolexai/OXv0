@@ -33,7 +33,21 @@ This is an illustration of the [Graph of Thinking](https://docs.monolex.ai/guide
 
 ## Start a session
 
-[Install OpenCLIs](https://monolex.ai/openclis/install/) or [build the application](#build-from-source). With the installed launcher, open a terminal in your project and run
+Install `ox` through OpenCLIs (installs `openclis`, `openclis-vault`, `ox`, `ox-runtime` and `monostatus`):
+
+```sh
+# macOS / Linux
+curl -fsSL https://openclis.com/install.sh | sh -s -- ox
+```
+
+```powershell
+# Windows (PowerShell)
+$env:OPENCLIS_WITH="ox"; irm https://openclis.com/install.ps1 | iex
+```
+
+If OpenCLIs is already installed, run `openclis install ox`. For the full OpenCLIs suite see [Install OpenCLIs](https://monolex.ai/openclis/install/), or [build the application](#build-from-source).
+
+Open a new terminal in your project and run
 
 ```sh
 ox session new
@@ -79,6 +93,7 @@ If it already finished, use `/agent resume CHILD_ID TASK` with its child ID and 
 | Acknowledge a delivery | `/agent ack KEY` |
 | Return to an earlier conversation | `/resume` |
 | Browse local sessions from the shell | `ox list` |
+| Check for or install an `ox` update | `ox update --check` / `ox update` |
 
 ## Why keep several conversations open?
 
