@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {"type":"message","id":"old","parentId":null,"timestamp":"2026-09-07T00:00:00Z","message":{"role":"user","content":"summarized-away","timestamp":1788739200000}},
+    {"type":"message","id":"kept","parentId":"old","timestamp":"2026-09-07T00:00:00Z","message":{"role":"user","content":[{"type":"text","text":"kept 한글"}],"timestamp":1788739200000}},
+    {"type":"compaction","id":"compact","parentId":"kept","timestamp":"2026-09-07T00:00:00Z","firstKeptEntryId":"kept","summary":"compressed history","tokensBefore":100},
+    {"type":"custom","id":"state-only","parentId":"compact","timestamp":"2026-09-07T00:00:00Z","data":{"text":"never model context"}},
+    {"type":"custom_message","id":"custom","parentId":"state-only","timestamp":"2026-09-07T00:00:00Z","customType":"fixture","content":"custom context","display":false},
+    {"type":"message","id":"bash","parentId":"custom","timestamp":"2026-09-07T00:00:00Z","message":{"role":"bashExecution","command":"echo fixture","output":"output","exitCode":7,"cancelled":false,"truncated":true,"fullOutputPath":"/fixture/full.txt","timestamp":1788739200000}},
+    {"type":"message","id":"excluded","parentId":"bash","timestamp":"2026-09-07T00:00:00Z","message":{"role":"bashExecution","command":"private fixture","output":"EXCLUDED","excludeFromContext":true,"timestamp":1788739200000}},
+    {"type":"branch_summary","id":"branch","parentId":"excluded","timestamp":"2026-09-07T00:00:00Z","summary":"other branch","fromId":"old"}
+  ],
+  "expectedRoles": ["compactionSummary", "user", "custom", "bashExecution", "bashExecution", "branchSummary"],
+  "expectedModelTexts": [
+    "OX checkpoint for earlier turns\n\n<summary>\ncompressed history\n</summary>",
+    "kept 한글",
+    "custom context",
+    "Ran `echo fixture`\n```\noutput\n```\n\nCommand exited with code 7\n\n[Output truncated. Full output: /fixture/full.txt]",
+    "Notes from the branch OX just left\n\n<summary>\nother branch</summary>"
+  ]
+}

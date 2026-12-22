@@ -1,0 +1,22 @@
+{
+  "now":123,
+  "messages":[
+    {"role":"user","content":"old"},
+    {"role":"assistant","stopReason":"toolUse","content":[{"type":"toolCall","id":"a","name":"bash","arguments":{}},{"type":"toolCall","id":"b","name":"read","arguments":{}}]},
+    {"role":"toolResult","toolCallId":"a","toolName":"bash","content":[{"type":"text","text":"ok"}],"isError":false},
+    {"role":"user","content":"next"},
+    {"role":"assistant","stopReason":"aborted","content":[{"type":"text","text":"partial"}]},
+    {"role":"assistant","stopReason":"stop","content":[{"type":"text","text":"retained"}]},
+    {"role":"assistant","stopReason":"toolUse","content":[{"type":"toolCall","id":"d","name":"bash","arguments":{}}]}
+  ],
+  "expected":[
+    {"role":"user","content":"old"},
+    {"role":"assistant","stopReason":"toolUse","content":[{"type":"toolCall","id":"a","name":"bash","arguments":{}},{"type":"toolCall","id":"b","name":"read","arguments":{}}]},
+    {"role":"toolResult","toolCallId":"a","toolName":"bash","content":[{"type":"text","text":"ok"}],"isError":false},
+    {"role":"toolResult","toolCallId":"b","toolName":"read","content":[{"type":"text","text":"No result provided"}],"isError":true,"timestamp":123},
+    {"role":"user","content":"next"},
+    {"role":"assistant","stopReason":"stop","content":[{"type":"text","text":"retained"}]},
+    {"role":"assistant","stopReason":"toolUse","content":[{"type":"toolCall","id":"d","name":"bash","arguments":{}}]},
+    {"role":"toolResult","toolCallId":"d","toolName":"bash","content":[{"type":"text","text":"No result provided"}],"isError":true,"timestamp":123}
+  ]
+}

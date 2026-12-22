@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+<title id="title">One question, two branches</title>
+<desc id="desc">The archive records a name but no version. The second branch changes its question and finds two different predictions for the same input.</desc>
+<rect width="960" height="390" rx="18" fill="#112426"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="16" fill="#91e7c6">
+<text x="38" y="43" font-weight="bold">OX</text>
+<text x="82" y="43" fill="#e7f3ef" font-size="21">Which calibration produced this reading?</text>
+<path d="M49 59V86H525V106M49 86V106" fill="none" stroke="#7da7a0" stroke-width="2"/>
+<rect x="29" y="106" width="406" height="125" rx="10" fill="#203b3c"/>
+<rect x="505" y="106" width="426" height="125" rx="10" fill="#203b3c"/>
+<text x="49" y="139">OX/OX · ARCHIVE</text>
+<text x="525" y="139">OX/OX · LOOKUP</text>
+<g font-family="Arial,sans-serif" fill="#f2f7f5" font-size="21">
+<text x="49" y="177">Profile name: standard</text>
+<text x="49" y="208" fill="#ffca82">No version was saved.</text>
+<text x="525" y="177">Does “standard” mean the same</text>
+<text x="525" y="208">thing on both machines?</text>
+</g>
+<path d="M409 202H493" stroke="#ffca82" stroke-width="2.6" stroke-dasharray="6 5"/>
+<path d="M487 196L497 202L487 208" fill="none" stroke="#ffca82" stroke-width="2.6"/>
+<path d="M526 231V254H50V276" stroke="#7da7a0" fill="none" stroke-width="2"/>
+<text x="49" y="303">OX/OX/OX · COMPARE</text>
+<text x="525" y="303">OX/OX/OX/OX · DISTINGUISH</text>
+<text x="49" y="347" font-size="22" fill="#f2f7f5">100 → 100 or 100</text>
+<text x="525" y="347" font-size="22" fill="#f2f7f5">200 → <tspan fill="#ffca82">200 or 202</tspan></text>
+<path d="M290 340H488M481 334L489 340L481 346" fill="none" stroke="#7da7a0" stroke-width="2"/>
+</g>
+</svg>

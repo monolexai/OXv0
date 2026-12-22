@@ -1,0 +1,6 @@
+#!/bin/sh
+OX_WORKSPACE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd) || exit 1
+if [ "${OXV0_PROVIDER+x}" != x ] && [ -n "${OX_PROVIDER:-}" ]; then export OXV0_PROVIDER="$OX_PROVIDER"; fi
+if [ "${OXV0_MODEL+x}" != x ] && [ -n "${OX_MODEL:-}" ]; then export OXV0_MODEL="$OX_MODEL"; fi
+export OX_RUNTIME_BIN="$OX_WORKSPACE_DIR/target/debug/ox-runtime"
+exec "$OX_WORKSPACE_DIR/target/debug/ox" "$@"
