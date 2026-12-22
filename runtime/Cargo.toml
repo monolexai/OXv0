@@ -1,0 +1,52 @@
+[package]
+name = "ox-runtime"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.89"
+license.workspace = true
+publish = false
+
+[dependencies]
+monometer-pricing = { git = "https://github.com/monolexai/monometer-pricing.git", rev = "2d7c14f8e466783c4a56d73e23f1f7ca795635f0", default-features = false }
+ox-donor-stream-parser = { path = "../vendor/codex/stream-parser" }
+ox-auth ={ git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+ox-status = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409", features = ["native"] }
+ox-ai = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409", features = ["async-transport", "websocket"] }
+ox-resources = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+ox-tool-specs = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+ox-protocol = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+ox-queue = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+ox-wire = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+ox-file-change = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+ox-session-markdown = { git = "https://github.com/monolexai/OSOX.git", rev = "38f3c6ab3bbf8d1778dc5fcd838e22364dfd5409" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+base64 = "=0.22.1"
+icu_normalizer = { version = "2.3.0", default-features = false, features = ["compiled_data"] }
+icu_collator = { version = "2.3.0", default-features = false, features = ["compiled_data"] }
+globset = "0.4.18"
+ignore = "0.4.33"
+regex = "1.11.1"
+regex-syntax = "0.8.11"
+saphyr-parser = "=0.0.12"
+grep-regex = "0.1.14"
+grep-searcher = "0.1.17"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "process", "io-util", "io-std", "time", "signal", "net"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+dbus = { version = "0.9", features = ["vendored"] }
+native-tls = { version = "0.2", features = ["vendored"] }
+
+[build-dependencies]
+serde_json = "1"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_IO", "Win32_System_Pipes", "Win32_Globalization"] }

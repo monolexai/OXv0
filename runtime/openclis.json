@@ -1,0 +1,17 @@
+{
+  "name": "ox-runtime",
+  "version": "0.1.57",
+  "description": "OXv0 native agent runtime engine (RPC, tools, sessions, provider auth, and model catalog)",
+  "ai_use": "Native engine for ox and 02. Run ox-runtime login, ox-runtime providers, ox-runtime models --json, or ox-runtime rpc.",
+  "repo": "monolexai/OXv0",
+  "binary_name": "ox-runtime",
+  "source": "openclis",
+  "owner": "@openclis",
+  "category": "developer-tools",
+  "pairs_with": "ox,02",
+  "companions": [],
+  "homepage": "https://monolex.ai",
+  "source_url": "https://github.com/monolexai/OXv0",
+  "vendor": "Umzikim Inc",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0"
+}

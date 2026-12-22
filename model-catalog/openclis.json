@@ -1,0 +1,23 @@
+{
+  "name": "ox-model-catalog",
+  "kind": "dataset",
+  "version": "0.2.1",
+  "repo": "monolexai/OXv0",
+  "description": "OX model metadata for supported provider adapters",
+  "category": "dataset",
+  "pairs_with": "ox",
+  "dataset": {
+    "file": "ox-model-catalog.tar.gz",
+    "format": "tar.gz",
+    "entrypoint": "catalog",
+    "data_version": "0.2.1",
+    "schema_version": "ox.model-catalog.v2",
+    "files": {
+      "catalog": {
+        "path": "catalog.json",
+        "media_type": "application/json",
+        "role": "model-catalog"
+      }
+    }
+  }
+}

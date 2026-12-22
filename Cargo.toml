@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["runtime", "cli", "vendor/codex/stream-parser"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.89"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"
