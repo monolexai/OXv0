@@ -1,3 +1,6 @@
+> [!NOTE]
+> OXv0 is retired. The engine of OX is [ox-runtime](https://github.com/monolexai/ox-runtime) now. Install or update `ox` to use it. Your conversations open as before. This repository stays readable and changes no more.
+
 # OX
 
 **Lightweight AI agents. One question. Multiple machines.**
